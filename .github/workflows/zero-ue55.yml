@@ -1,0 +1,34 @@
+name: Project Zero UE 5.5 Win64
+on:
+  push:
+    branches: [prototype/five-sectors]
+    paths: ['.github/workflows/zero-ue55.yml', 'Source/**', 'Content/**', 'Config/**', 'ProjectZero.uproject']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package Unreal game
+        shell: powershell
+        run: |
+          if (!$env:UE_ROOT) { $env:UE_ROOT = "$env:ProgramFiles\Epic Games\UE_5.5" }
+          $tools = Join-Path $env:UE_ROOT 'Engine\Build\BatchFiles'
+          $project = Join-Path $PWD 'ProjectZero.uproject'
+          if (!(Test-Path "$tools\RunUAT.bat")) { throw 'Set UE_ROOT to Unreal Engine 5.5 on the Windows runner' }
+          & "$tools\Build.bat" ProjectZeroEditor Win64 Development "-Project=$project" -WaitMutex
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$tools\RunUAT.bat" BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -map=/Engine/Maps/Entry -stage -pak -archive "-archivedirectory=$PWD\WindowsBuild" -unattended -utf8output
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Get-ChildItem WindowsBuild -Recurse -Filter ProjectZero.exe)) { throw 'Missing ProjectZero.exe' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectZero-UE55-Win64
+          path: WindowsBuild/
+          if-no-files-found: error
+          retention-days: 7
