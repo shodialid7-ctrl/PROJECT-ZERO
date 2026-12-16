@@ -1,21 +1,61 @@
-# PROJECT ZERO — UE5 foundation
+# PROJECT ZERO на Windows x64
 
-## Status
-Source-only first-pass scaffold. Not compiled or play-tested in Unreal Engine.
+## Запуск из исходников
 
-## How to open
-1. Install Unreal Engine 5, Visual Studio with Game development with C++ and required toolchain.
-2. Clone this repository locally, then right-click PROJECT_ZERO.uproject → Generate Visual Studio project files (if available).
-3. Open the .uproject with installed Unreal Engine 5; allow the engine to compile its C++ module.
-4. Create a Basic level with floor, walls, lights, and Player Start. Set GameMode to ZeroGameMode.
-5. Create Blueprint subclass of ZeroDoor and assign any Static Mesh to DoorMesh; place it on the map.
-6. Press Play; WASD, mouse, Shift sprint, Ctrl crouch, F flashlight, E interact, Space jump.
-7. For a keycard door, mark bRequiresKeycard. GiveKeycard is currently a Blueprint-callable test hook; keycard pickup is not implemented.
+1. Скачайте [ZIP рабочей ветки](https://github.com/shodialid7-ctrl/PROJECT-ZERO/archive/refs/heads/feature/ue5-foundation.zip) из своего аккаунта GitHub и распакуйте его целиком в доступную для записи папку. Для Git подойдёт команда `git clone --branch feature/ue5-foundation https://github.com/shodialid7-ctrl/PROJECT-ZERO.git`.
+2. В Epic Games Launcher откройте **Unreal Engine → Библиотека** и посмотрите номер установленного движка. Для этой ветки ориентиром служит UE 5.9. В Visual Studio Installer проверьте «Разработка игр на C++», средства MSVC x64/x86 и Windows SDK.
+3. Закройте другие экземпляры редактора с этим проектом. Дважды щёлкните **Start-ProjectZero.cmd** рядом с `PROJECT_ZERO.uproject`. Дождитесь компиляции модуля. Первая загрузка может занять дополнительное время из-за шейдеров.
+4. Скрипт запускает игру через UnrealEditor с флагом `-game` в окне 1280 × 720. Для этого режима нужен установленный движок. Самостоятельная сборка описана ниже.
 
-## Missing
-No demo map, generator, inventory, anomaly, enemy AI, saving, menus, assets, packaged exe, or verified Windows build.
-Blueprint subclass of ZeroDoor must have a visible mesh and collision for raycast interaction.
-These features need real UE5 editor work and test results.
+Конфигурация для проверки взята из [примечаний Epic к UE 5.9, Platform SDK Upgrades](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes#platformsdkupgrades). Epic рекомендует Visual Studio 2026, MSVC 14.50 и указывает Windows SDK 10.0.26100.0 по умолчанию. Для VS 2026 указан .NET 10. Минимальные версии для Windows включают VS 2022 17.14, MSVC 14.38 и Windows SDK 10.0.22621.0. Дополнительный старый набор v143 сам по себе не гарантирует совместимость.
 
-## Notes
-Legacy Action/Axis mappings intentionally avoid requiring a prebuilt Enhanced Input content asset. Engine version has not been confirmed; compiler compatibility must be checked on the owner's machine.
+**Статус проверки.** В рабочей среде Linux нет Windows, Visual Studio и UE. Команды ниже требуют проверки на ПК с UE 5.9. Успех сборки, запуск карты, прохождение и FPS пока не подтверждены.
+
+## Как выбрать движок или открыть редактор
+
+В адресной строке Проводника в папке проекта введите `cmd` и нажмите Enter. Ниже приведены независимые варианты. Замените путь на свой, указывая папку, внутри которой находится каталог `Engine`.
+
+```bat
+Start-ProjectZero.cmd "D:\Epic Games\UE_5.9"
+Start-ProjectZero.cmd -editor "D:\Epic Games\UE_5.9"
+```
+
+Для повторных запусков из того же окна можно задать переменную.
+
+```bat
+set "UE_ROOT=D:\Epic Games\UE_5.9"
+Start-ProjectZero.cmd
+```
+
+Порядок выбора движка такой — аргумент, затем `UE_ROOT`, затем путь установки 5.9 из реестра и, наконец, `%ProgramFiles%\Epic Games\UE_5.9`. При явном выборе используется именно эта папка. Скрипт не устанавливает компоненты, не правит файл проекта и не выполняет миграцию. В режиме `-editor` нажмите **Play** на карте `/Engine/Maps/Entry`. Геометрия тестового сектора создаётся кодом при старте игры. Вручную расставлять двери и источники света не требуется.
+
+## Если возникла ошибка
+
+| Наблюдение | Что проверить |
+| --- | --- |
+| Не найдены UnrealEditor.exe или Build.bat | В выбранной папке должны существовать `Engine\Binaries\Win64\UnrealEditor.exe` и `Engine\Build\BatchFiles\Build.bat`. Точный номер версии есть в `Engine\Build\Build.version`. |
+| Не создаётся журнал | Распакуйте проект в локальную папку с правами записи и свободным местом для промежуточной сборки. |
+| Build failed | Откройте `Saved\Logs\Start-ProjectZero-build.log` и найдите первую ошибку сборки. При повторном запуске журнал заменяется. Передайте код выхода, номер UE и строки вокруг первой ошибки, скрыв личные пути. |
+| Ошибка toolchain, SDK или .NET | В Visual Studio Installer выберите «Изменить» и проверьте требуемую версию из сообщения UnrealBuildTool. При ошибке Live Coding закройте редактор и запустите скрипт снова. |
+| Игра закрылась или экран пуст | Проверьте `Saved\Logs\PROJECT_ZERO.log`, текущую карту и `GlobalDefaultGameMode` в `Config\DefaultEngine.ini`. Для отчёта сохраните первые сообщения с Error или Fatal. |
+
+Для диагностики можно выполнить сборку отдельно из корня проекта в `cmd.exe`. Задайте `UE_ROOT` командой выше.
+
+```bat
+call "%UE_ROOT%\Engine\Build\BatchFiles\Build.bat" PROJECT_ZEROEditor Win64 Development -Project="%CD%\PROJECT_ZERO.uproject" -WaitMutex
+```
+
+## Самостоятельная Windows-сборка
+
+Сначала проверьте запуск из исходников. Закройте игру и редактор. В том же окне `cmd.exe` в корне проекта задайте новый каталог вне репозитория. Выберите свободный путь для каждой попытки, чтобы сохранить предыдущую сборку.
+
+```bat
+set "CONFIG=Development"
+set "OUT=D:\ZeroBuilds\Test01"
+call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%CD%\PROJECT_ZERO.uproject" -noP4 -platform=Win64 -clientconfig=%CONFIG% -build -cook -map=/Engine/Maps/Entry -stage -pak -package -prereqs -archive -archivedirectory="%OUT%" -utf8output
+echo Exit code: %ERRORLEVEL%
+```
+
+Для проверки Shipping повторите блок с `set "CONFIG=Shipping"` и новым `OUT`. [Операции сборки в документации Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine) объясняют этапы BuildCookRun.
+
+После кода выхода 0 найдите `PROJECT_ZERO.exe` в полученном каталоге. Перенесите всю папку сборки вместе с содержимым `Engine` и `PROJECT_ZERO` на другой ПК. На нём проверьте запуск без редактора, появление геометрии и света, взаимодействие, восстановление после поражения, сохранение после выхода и финал. Зафиксируйте версию движка, конфигурацию и результаты отдельно для каждого запуска.

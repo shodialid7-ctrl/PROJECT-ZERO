@@ -1,0 +1,7 @@
+asset_id,source,output,author,origin,distribution,triangles,collision_boxes,blender_fbx_roundtrip,ue_import
+SM_Zero_Wall,ArtSource/GenerateKit.py,SM_Zero_Wall.fbx,PROJECT ZERO,original procedural,internal project,968,1,PASS,NOT RUN
+SM_Zero_Deck,ArtSource/GenerateKit.py,SM_Zero_Deck.fbx,PROJECT ZERO,original procedural,internal project,220,1,PASS,NOT RUN
+SM_Zero_Frame,ArtSource/GenerateKit.py,SM_Zero_Frame.fbx,PROJECT ZERO,original procedural,internal project,616,3,PASS,NOT RUN
+SM_Zero_Shutter,ArtSource/GenerateKit.py,SM_Zero_Shutter.fbx,PROJECT ZERO,original procedural,internal project,352,1,PASS,NOT RUN
+SM_Zero_Lamp,ArtSource/GenerateKit.py,SM_Zero_Lamp.fbx,PROJECT ZERO,original procedural,internal project,264,1,PASS,NOT RUN
+SM_Zero_Generator,ArtSource/GenerateKit.py,SM_Zero_Generator.fbx,PROJECT ZERO,original procedural,internal project,924,1,PASS,NOT RUN

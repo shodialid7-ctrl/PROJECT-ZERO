@@ -12,6 +12,8 @@ class PROJECT_ZERO_API AZeroDoor : public AActor, public IZeroInteractable
     GENERATED_BODY()
 public:
     AZeroDoor();
+    bool SectorGate = false;
+    void ApplyOpen(bool Open);
     virtual void Interact_Implementation(AActor* Interactor) override;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly)

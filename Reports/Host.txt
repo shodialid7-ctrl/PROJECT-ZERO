@@ -1,0 +1,36 @@
+PASS project wiring: 17 actions, 4 axes, launcher, targets, map, evidence paths
+Группа | лимит | оценки | вне оценок
+G0 | 50000 | 3700 | 46300
+G1 | 100000 | 25500 | 74500
+G2 | 150000 | 0 | 150000
+G3 | 350000 | 0 | 350000
+G4 | 180000 | 0 | 180000
+G5 | 70000 | 0 | 70000
+Резерв | 100000 | 0 | 100000
+Группа | лимит | оценки | вне оценок
+Разработка | 440000 | 17700 | 422300
+3D | 165000 | 4000 | 161000
+Звук | 85000 | 3000 | 82000
+Тестирование | 65000 | 2000 | 63000
+Инструменты | 45000 | 2500 | 42500
+Бренд | 75000 | 0 | 75000
+Сопровождение | 25000 | 0 | 25000
+Резерв | 100000 | 0 | 100000
+PASS — задач 9, оценки 29200, вне оценок 970800, без резерва 870800
+Утверждено 0, списано 0, остаток 1000000, реальные расходы 0 USD
+Run  standard
+PASS Run: 218 reachable flag states, 4096 checkpoint masks
+PASS Run: sector, gate, inventory, fast/slow routes, distortion, save validation
+Run  -ffast-math
+PASS Run: 218 reachable flag states, 4096 checkpoint masks
+PASS Run: sector, gate, inventory, fast/slow routes, distortion, save validation
+Echo  standard
+PASS Echo: patrol, perception, search, pursuit, door detour, input guards, sector routing
+Echo  -ffast-math
+PASS Echo: patrol, perception, search, pursuit, door detour, input guards, sector routing
+PASS host checks only. Unreal Editor, Windows packaging and gameplay: NOT RUN.
+ASan+UBSan, detect_leaks=0: Tests/Echo.cpp
+PASS Echo: patrol, perception, search, pursuit, door detour, input guards, sector routing
+ASan+UBSan, detect_leaks=0: Tests/Run.cpp
+PASS Run: 218 reachable flag states, 4096 checkpoint masks
+PASS Run: sector, gate, inventory, fast/slow routes, distortion, save validation

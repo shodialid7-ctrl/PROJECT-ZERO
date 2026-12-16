@@ -5,6 +5,7 @@
 
 class UCameraComponent;
 class USpotLightComponent;
+class AZeroGameMode;
 
 UCLASS()
 class PROJECT_ZERO_API AZeroPlayer : public ACharacter
@@ -13,33 +14,26 @@ class PROJECT_ZERO_API AZeroPlayer : public ACharacter
 public:
     AZeroPlayer();
     virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
-    virtual void Tick(float DeltaSeconds) override;
-
+    AActor* Target() const;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="PROJECT ZERO")
     TObjectPtr<UCameraComponent> Camera;
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="PROJECT ZERO")
     TObjectPtr<USpotLightComponent> Flashlight;
-
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PROJECT ZERO")
-    float BatterySeconds = 180.f;
+    float InteractionDistance = 275.f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PROJECT ZERO")
-    float InteractionDistance = 250.f;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PROJECT ZERO")
-    bool bHasKeycard = false;
-
-    UFUNCTION(BlueprintCallable, Category="PROJECT ZERO")
-    void GiveKeycard() { bHasKeycard = true; }
-
-protected:
+private:
+    AZeroGameMode* Game() const;
     void MoveForward(float Value);
     void MoveRight(float Value);
+    void Turn(float Value);
+    void Look(float Value);
     void StartSprint();
     void StopSprint();
     void StartCrouch();
     void StopCrouch();
-    void ToggleFlashlight();
+    void StartJump();
+    void StopLeap();
+    void Command(char Id);
     void Interact();
 };

@@ -1,0 +1,10 @@
+task_id,owner,milestone,category,estimated_virtual_usd,approved_virtual_usd,actual_virtual_usd,real_usd,status,evidence,notes
+AUDIT-01,A00,G0,Разработка,1200,0,0,0,REVIEW,Reports/Audit.md,Проверить исходный коммит и доступные инструменты
+PROD-01,A17,G0,Разработка,1000,0,0,0,REVIEW,Tests/budget.py,Сверить оба представления бюджета и реестр рисков
+STORY-01,A05,G0,Разработка,1500,0,0,0,REVIEW,Docs/Story_Bible.md,Согласовать улики и критический путь
+ART-01,A07/A08,G1,3D,4000,0,0,0,REVIEW,ArtSource/GenerateKit.py,Проверить экспорт из Blender и отдельно импорт в UE
+AI-01,A03,G1,Разработка,5500,0,0,0,REVIEW,Tests/Echo.cpp,Проверить патруль и потерю контакта
+BUILD-01,A14,G1,Инструменты,2500,0,0,0,BLOCKED,Start-ProjectZero.cmd,Нужны Windows и UE для проверки запуска
+LOOP-01,A02/A04,G1,Разработка,8500,0,0,0,REVIEW,Source/PROJECT_ZERO/ZeroRun.h,Проверить прогресс и повтор после загрузки
+HUD-01,A11/A12,G1,Звук,3000,0,0,0,REVIEW,Source/PROJECT_ZERO/ZeroHUD.cpp,Интерфейс и звуковые сигналы учтены одним пакетом
+QA-01,A13/A18,G1,Тестирование,2000,0,0,0,BLOCKED,Docs/QA_Test_Plan.md,Нужен сквозной тест в движке и независимое ревью
