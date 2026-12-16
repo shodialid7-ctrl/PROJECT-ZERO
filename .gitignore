@@ -79,3 +79,4 @@ DerivedDataCache/*
 *.blend[0-9]*
 __pycache__/
 /Artifacts/
+/Zero-Playtest.html

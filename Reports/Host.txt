@@ -1,4 +1,4 @@
-PASS project wiring: 17 actions, 4 axes, launcher, targets, map, evidence paths
+PASS project wiring: 18 actions, 4 axes, launcher, targets, map, evidence paths
 Группа | лимит | оценки | вне оценок
 G0 | 50000 | 3700 | 46300
 G1 | 100000 | 25500 | 74500
@@ -29,8 +29,3 @@ PASS Echo: patrol, perception, search, pursuit, door detour, input guards, secto
 Echo  -ffast-math
 PASS Echo: patrol, perception, search, pursuit, door detour, input guards, sector routing
 PASS host checks only. Unreal Editor, Windows packaging and gameplay: NOT RUN.
-ASan+UBSan, detect_leaks=0: Tests/Echo.cpp
-PASS Echo: patrol, perception, search, pursuit, door detour, input guards, sector routing
-ASan+UBSan, detect_leaks=0: Tests/Run.cpp
-PASS Run: 218 reachable flag states, 4096 checkpoint masks
-PASS Run: sector, gate, inventory, fast/slow routes, distortion, save validation

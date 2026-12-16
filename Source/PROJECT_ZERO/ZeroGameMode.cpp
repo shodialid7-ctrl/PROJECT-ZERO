@@ -12,6 +12,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/GameUserSettings.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
@@ -94,6 +95,31 @@ void AZeroGameMode::Settings(bool Write)
         GConfig->GetFloat(Section, TEXT("Sensitivity"), Sensitivity, GGameUserSettingsIni);
         FieldOfView = FMath::Clamp(FieldOfView, 75, 105);
         if (!Zero::Finite(Sensitivity) || Sensitivity < .5f || Sensitivity > 2.f) Sensitivity = 1.f;
+        int32 Level = 0;
+        GConfig->GetInt(TEXT("Zero.Graphics"), TEXT("Preset"), Level, GGameUserSettingsIni);
+        ApplyGraphics(Level, false);
+    }
+}
+
+void AZeroGameMode::ApplyGraphics(int32 Level, bool Save)
+{
+    // In PIE scalability and the frame cap belong to the editor process.
+    if (GIsEditor || IsRunningDedicatedServer() || !GConfig) return;
+    auto* Video = UGameUserSettings::GetGameUserSettings();
+    if (!Video) return;
+    GraphicsQuality = Level >= 0 && Level <= 2 ? Level : 0;
+    // Overall quality sets shadows, textures, reflections and post-processing.
+    // Set the render scale last, since the overall preset also sets a scale.
+    Video->SetOverallScalabilityLevel(GraphicsQuality);
+    Video->SetDynamicResolutionEnabled(false);
+    Video->SetResolutionScaleValueEx(static_cast<float>(RenderPercent()));
+    Video->SetFrameRateLimit(static_cast<float>(FrameLimit()));
+    Video->ApplyNonResolutionSettings();
+    if (Save)
+    {
+        GConfig->SetInt(TEXT("Zero.Graphics"), TEXT("Preset"), GraphicsQuality, GGameUserSettingsIni);
+        Video->SaveSettings();
+        GConfig->Flush(false, GGameUserSettingsIni);
     }
 }
 
@@ -234,6 +260,9 @@ void AZeroGameMode::Command(char Id)
     case 'M': Muted = !Muted; break;
     case 'O': FieldOfView = FieldOfView >= 105 ? 75 : FieldOfView + 15; break;
     case 'I': Sensitivity = Sensitivity >= 2.f ? .5f : Sensitivity + .5f; break;
+    case 'G':
+        if (GraphicsQuality != INDEX_NONE) ApplyGraphics((GraphicsQuality + 1) % 3, true);
+        return;
     default: return;
     }
     Settings(true);

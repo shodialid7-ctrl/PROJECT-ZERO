@@ -162,6 +162,17 @@ void AZeroHUD::DrawHUD()
     Line(FString(TEXT("[ Enter ]     ")) + Accept,94,321,1.85f,Mint,548);
     Line(Tr(TEXT("[ N ]     Новая игра"),TEXT("[ N ]     New game")),94,400,1.67f,Paper,525);
     Line(Tr(TEXT("[ Q ]     Выход"),TEXT("[ Q ]     Quit")),94,467,1.67f,Paper,525);
+    if (Game->GraphicsQuality != INDEX_NONE)
+    {
+        const FString Preset = Game->GraphicsQuality == 0 ? Tr(TEXT("Низкая"),TEXT("Low")) :
+            Game->GraphicsQuality == 1 ? Tr(TEXT("Средняя"),TEXT("Medium")) : Tr(TEXT("Высокая"),TEXT("High"));
+        Line(Tr(TEXT("[ G ]     Графика    "),TEXT("[ G ]     Graphics    "))+Preset,94,532,1.5f,Mint,550);
+        Line(Tr(TEXT("Масштаб "),TEXT("Render scale ")) + FString::FromInt(Game->RenderPercent()) +
+            Tr(TEXT("%    /    До "),TEXT("%    /    Cap ")) + FString::FromInt(Game->FrameLimit()) +
+            TEXT(" FPS"),94,568,1.32f,Dim,550);
+    }
+    else
+        Line(Tr(TEXT("Графика доступна в режиме -game"),TEXT("Graphics available in -game mode")),94,532,1.35f,Dim,550);
     auto Toggle = [&](bool On) { return On ? Tr(TEXT("да"),TEXT("on")) : Tr(TEXT("нет"),TEXT("off")); };
     Line(Tr(TEXT("[ L ]   Язык      RU"),TEXT("[ L ]   Language      EN")),735,309,1.45f,Paper,475);
     Line(Tr(TEXT("[ T ]   Крупный текст    "),TEXT("[ T ]   Large text    "))+Toggle(Game->Large),735,355,1.45f,Paper,475);

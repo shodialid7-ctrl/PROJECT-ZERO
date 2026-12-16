@@ -53,6 +53,9 @@ public:
     bool Muted = false;
     int32 FieldOfView = 90;
     float Sensitivity = 1.f;
+    int32 GraphicsQuality = INDEX_NONE;
+    int32 RenderPercent() const { return GraphicsQuality == 0 ? 75 : GraphicsQuality == 1 ? 85 : 100; }
+    int32 FrameLimit() const { return GraphicsQuality == 0 ? 30 : 60; }
     FString Message;
     float MessageTime = 0.f;
     float AlertTime = 0.f;
@@ -82,6 +85,7 @@ private:
     void Checkpoint();
     void LoadCheckpoint();
     void Settings(bool Write);
+    void ApplyGraphics(int32 Level, bool Save);
     void Result(Zero::EResult Feedback);
     void Sense(AZeroPlayer* Player, float Dt);
     void Pulse(float Pitch, FVector Position, float Volume = .5f);

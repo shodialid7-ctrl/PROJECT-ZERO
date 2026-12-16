@@ -63,6 +63,7 @@ void AZeroPlayer::SetupPlayerInputComponent(UInputComponent* Input)
     Bind(TEXT("Sound"), 'M');
     Bind(TEXT("View"), 'O');
     Bind(TEXT("Sensitivity"), 'I');
+    Bind(TEXT("Graphics"), 'G');
     Bind(TEXT("QuitGame"), 'Q');
 }
 
