@@ -1,0 +1,1 @@
+PASS: start, lamp, log, card, fuse, power, anomaly, camera, door, pursuit, death, checkpoint, stealth route, exit

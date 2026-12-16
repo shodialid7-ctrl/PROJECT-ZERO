@@ -74,3 +74,9 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Local art exports, tests and packaged builds
+*.blend[0-9]*
+__pycache__/
+/Artifacts/
+/Zero-Playtest.html

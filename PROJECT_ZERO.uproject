@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "Category": "Games",
+  "Description": "PROJECT ZERO - first person horror prototype",
+  "Modules": [
+    {
+      "Name": "PROJECT_ZERO",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

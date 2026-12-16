@@ -1,0 +1,8 @@
+PASS SM_Zero_Wall.fbx: 968 triangles, UBX=1, UV and materials
+PASS SM_Zero_Deck.fbx: 220 triangles, UBX=1, UV and materials
+PASS SM_Zero_Frame.fbx: 616 triangles, UBX=3, UV and materials
+PASS SM_Zero_Shutter.fbx: 352 triangles, UBX=1, UV and materials
+PASS SM_Zero_Lamp.fbx: 264 triangles, UBX=1, UV and materials
+PASS SM_Zero_Generator.fbx: 924 triangles, UBX=1, UV and materials
+PASS 6 Blender FBX round trips
+Blender 4.3.2
